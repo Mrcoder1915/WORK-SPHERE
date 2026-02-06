@@ -1,0 +1,75 @@
+<app-header title="WorkSphere" [showSearch]="true"></app-header>
+
+<ion-content [fullscreen]="true">
+  <main class="ion-padding">
+    <!-- task filter -->
+    <div class="filterContainer">
+      <div>
+        <p>Department:</p>
+        <ion-list>
+          <ion-item>
+            <ion-select
+              [(ngModel)]="department"
+              labelPlacement="stacked"
+              (ionChange)="onDepartmentChange()"
+            >
+              <ion-select-option value="all">ALL</ion-select-option>
+              <ion-select-option
+                *ngFor="let dept of departmentList"
+                [value]="dept.department_name"
+              >
+                {{ dept.department_name }}
+              </ion-select-option>
+            </ion-select>
+          </ion-item>
+        </ion-list>
+      </div>
+      <iconify-icon icon="material-symbols:action-key-outline"></iconify-icon>
+    </div>
+    <!-- end -->
+    <!-- task items -->
+    <div class="mainContent">
+      <div class="tasks">
+        <div class="item" *ngFor="let task of tasks">
+          <div class="itemHeader">
+            <iconify-icon icon="tdesign:task"></iconify-icon>
+            <p>Task</p>
+          </div>
+          <div class="itemTaskDescription">
+            {{ task.task_description }}
+          </div>
+          <div class="itemTaskStatus">
+            <div class="itemStatus">
+              <div class="status">
+                <div>{{ task.status }}</div>
+                <p>Status</p>
+              </div>
+              <div class="status">
+                <div>{{ task.priority }}</div>
+                <p>Priority</p>
+              </div>
+              <div class="status">
+                <div>{{ task.due_date | date: 'yyyy-MM-dd' }}</div>
+                <p>Due Dates</p>
+              </div>
+            </div>
+            <div class="itemStatus">
+              <div class="department">
+                <p>Department: {{ task.department_name }}</p>
+                <p>Assigned to: {{ task.first_name }} {{ task.last_name }}</p>
+              </div>
+            </div>
+          </div>
+          <div class="button">
+            <ion-button (click)="updateTask('in progress', task.task_id)" *ngIf="task?.status !== 'in progress' && task?.status !== 'complete'"> In Progress </ion-button>
+            <ion-button (click)="updateTask('complete', task.task_id)" *ngIf="task?.status !== 'complete' && task?.status !== 'pending'"> Completed </ion-button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- end -->
+    <app-action-button></app-action-button>
+  </main>
+</ion-content>
+
+<app-footer></app-footer>

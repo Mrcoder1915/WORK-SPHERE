@@ -1,0 +1,84 @@
+<app-action-header actionTitle="Add Employee"></app-action-header>
+
+<ng-container *ngIf="user$ | async as user">
+<ion-content [fullscreen]="true">
+    <main>
+      <form>
+        <div>
+            <div class="ion-padding">
+                <ion-list>
+                   <ion-item>
+                     <div>
+                      <ion-label>department</ion-label>
+                        <ion-select placeholder="department" name="department_id" [(ngModel)]="employee.department_id">
+                            <ion-select-option
+                             *ngFor="let dept of departmentList"
+                             [value]="dept?.department_id"
+                             >
+                              {{dept?.department_name}}
+                            </ion-select-option>
+                        </ion-select>   
+                     </div>      
+                   </ion-item>
+                   
+                   <ion-item>
+                     <div>
+                      <ion-label>first name</ion-label>
+                        <ion-input name="first_name" placeholder="First name" [(ngModel)]="employee.first_name"></ion-input>
+                     </div>      
+                   </ion-item>
+                   <ion-item>
+                     <div>
+                      <ion-label>Last name</ion-label>
+                        <ion-input name="last_name" placeholder="Last name" [(ngModel)]="employee.last_name"></ion-input>
+                     </div>      
+                   </ion-item>
+                   <ion-item>
+                     <div>
+                      <ion-label>User name</ion-label>
+                        <ion-input name="user_name" placeholder="User name" [(ngModel)]="employee.user_name"></ion-input>
+                     </div>      
+                   </ion-item>
+                   <ion-item>
+                     <div>
+                      <ion-label>Email</ion-label>
+                        <ion-input name="email" placeholder="Email" [(ngModel)]="employee.email"></ion-input>
+                     </div>      
+                   </ion-item>
+                   <ion-item>
+                     <div>
+                      <ion-label>Password</ion-label>
+                      <ion-input name="password" type="password" placeholder="Password" [(ngModel)]="employee.password"></ion-input>
+                     </div>      
+                   </ion-item>
+                   <ion-item>
+                     <div>
+                      <ion-label>Role</ion-label>
+                        <ion-select name="role" placeholder="Role" [(ngModel)]="employee.role">
+                            <ion-select-option *ngIf="user.role == 'admin'" value="admin">admin</ion-select-option>
+                            <ion-select-option *ngIf="user.role == 'admin'" value="manager">manager</ion-select-option>
+                            <ion-select-option  value="employee">employee</ion-select-option>
+                        </ion-select>
+                     </div>      
+                   </ion-item>
+                </ion-list>
+            </div>
+        </div>
+      </form>
+        <div class="ion-padding">
+            <ion-grid>
+               <ion-row>
+                  <ion-col>
+                    <ion-button (click)="onSubmit()" expand="full" size="large">Submit</ion-button>
+                  </ion-col>
+               </ion-row>
+               <ion-row>
+                  <ion-col>
+                    <ion-button expand="full" size="large" fill="clear">Cancel</ion-button>
+                  </ion-col>
+               </ion-row>
+            </ion-grid>
+        </div>
+    </main>
+</ion-content>
+</ng-container>

@@ -1,0 +1,78 @@
+<app-header title="WorkSphere" [showSearch]="true"></app-header>
+
+<ng-container *ngIf="user$ | async as user">
+<ion-content [fullscreen]="true">
+  <main class="ion-padding">
+    <!-- task filter -->
+    <div class="filterContainer">
+      <div>
+        <p>Department: </p>
+          <ion-list>
+            <ion-item>
+              <ion-select labelPlacement="stacked" [(ngModel)]="department" (ionChange)="onDepartmentChange()">
+                  <ion-select-option value="all" >ALL</ion-select-option>
+                   <ion-select-option *ngFor="let dept of departmentList"
+                   [value]="dept.department_id"
+                >
+                {{dept.department_name}}
+                </ion-select-option>
+              </ion-select>
+            </ion-item>
+          </ion-list>
+      </div> 
+      <iconify-icon icon="material-symbols:action-key-outline"></iconify-icon>
+    </div>
+    <!-- end -->
+     <!-- task items -->
+    <div class="mainContent">
+      <div class="tasks">
+        <div class="item" *ngFor="let project of projects">
+          <div class="itemHeader">
+             <iconify-icon icon="eos-icons:project-outlined"></iconify-icon>
+             <p>Project</p>
+          </div>
+          <div class="projectName">
+            <p>Project name: {{project?.project_name}}</p>
+          </div>
+          <div class="itemTaskDescription">
+              {{project?.project_description}}
+          </div>
+          <div class="itemTaskStatus">
+            <div class="itemStatus">
+              <div class="status">
+                <div>{{project?.status}}</div>
+                <p>Status</p>
+              </div>
+              <div class="status">
+                <div>{{project?.start_date | date: "yyyy-MM-dd"}}</div>
+                <p>Start Date</p>
+              </div>
+              <div class="status">
+                <div>{{project?.end_date | date: "yyyy-MM-dd"}}</div>
+                <p>Ehd Date</p>
+              </div>
+            </div>
+            <div class="itemStatus">
+              <div class="department">
+                <p>Department: {{project?.department_name}}</p>
+              </div>
+            </div>
+            <div class="button" *ngIf="user.role !== 'employee'">
+                <ion-button (click)="updateProjectStatus(project.project_id, 'in progress')" *ngIf="project?.status !== 'in progress' && project?.status !== 'completed'">
+                  In Progress
+                </ion-button>
+                <ion-button (click)="updateProjectStatus(project.project_id, 'completed')" *ngIf="project?.status !== 'completed' && project?.status !== 'pending'">
+                  Completed
+                </ion-button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- end -->
+    <app-action-button></app-action-button>
+  </main>
+</ion-content>
+</ng-container>
+
+<app-footer></app-footer>

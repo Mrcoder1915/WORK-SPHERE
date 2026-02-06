@@ -1,0 +1,69 @@
+<app-header title="WorkSphere"></app-header>
+
+<ion-content [fullscreen]="true">
+  <main class="ion-padding">
+     <!-- task items -->
+    <div class="mainContent">
+        <div class="reports">
+          <!-- report -->
+          <div class="items">
+                <div class="report-header">
+                  <iconify-icon icon="material-symbols:report-rounded"></iconify-icon>
+                  <p>Report</p>
+                </div>
+                <div class="list">
+                  <ion-list lines="full">
+                    <ion-item>
+                        <ion-label>Total Task Today: {{reportSummary.total_today_task}}</ion-label>
+                    </ion-item>
+                    <ion-item>
+                        <ion-label>Total Present: {{reportSummary.total_present}}</ion-label>
+                    </ion-item>
+                    <ion-item>
+                        <ion-label>Productivity: {{reportSummary.productivity_score}} % </ion-label>
+                    </ion-item>
+                    <ion-item>
+                        <ion-label>Overdue: {{reportSummary.overdue}}</ion-label>
+                    </ion-item>
+                  </ion-list>
+                </div>
+          </div>
+          <!-- end -->
+           <div class="items">
+                <div class="report-header">
+                  <iconify-icon icon="ooui:text-summary-ltr"></iconify-icon>
+                  <p>Summary</p>
+                </div>
+                <div class="list">
+                  <div class="listCol">
+                      <div>
+                        <ion-list>
+                          <ion-item>
+                             <ion-label>Total Task: {{taskSummary.total_tasks}}</ion-label>
+                          </ion-item>
+                          <ion-item>
+                             <ion-label>Complete Task: {{taskSummary.completed_tasks}}</ion-label>
+                          </ion-item>
+                        </ion-list>
+                      </div>
+                      <div>
+                        <ion-list>
+                          <ion-item>
+                             <ion-label>Pending Task: {{taskSummary.pending_tasks}}</ion-label>
+                          </ion-item>
+                          <ion-item>
+                             <ion-label>Overdue Task: {{taskSummary.overdue_tasks}}</ion-label>
+                          </ion-item>
+                        </ion-list>
+                      </div>
+                  </div>
+                </div>
+          </div>
+        </div>
+    </div>
+    <app-action-button></app-action-button>
+  </main>
+</ion-content>
+
+
+<app-footer></app-footer>

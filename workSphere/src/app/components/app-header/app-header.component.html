@@ -1,0 +1,13 @@
+<ion-header class="app-header">
+    <ion-toolbar>
+        <ion-title>{{title}}</ion-title>
+        <ion-buttons slot="end" >
+            <ion-button (click)="toggleSidebar()"><iconify-icon icon="f7:menu"></iconify-icon></ion-button>
+        </ion-buttons>
+    </ion-toolbar>
+    <div class="ion-padding">
+        <ion-searchbar *ngIf="showSearch"></ion-searchbar>
+    </div>
+</ion-header>
+
+<app-sidebar></app-sidebar>

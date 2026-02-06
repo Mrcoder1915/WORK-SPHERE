@@ -1,0 +1,25 @@
+<ng-container *ngIf="user$ | async as user; else loading">
+
+  <!-- Only show to admin or manager -->
+  <div class="buttonsContainer" *ngIf="user.role === 'admin' || user.role === 'manager'">
+    <div class="actions" routerLink="/add-task">
+      <div><iconify-icon icon="carbon:task-add"></iconify-icon></div>
+      <p>Add Task</p>
+    </div>
+
+    <div class="actions" routerLink="/add-employee">
+      <div><iconify-icon icon="mdi:user-add-outline"></iconify-icon></div>
+      <p>Add Employee</p>
+    </div>
+
+    <div class="actions" routerLink="/add-project">
+      <div><iconify-icon icon="ix:project-new"></iconify-icon></div>
+      <p>create Project</p>
+    </div>
+  </div>
+
+</ng-container>
+
+<ng-template #loading>
+  <p>Loading...</p>
+</ng-template>

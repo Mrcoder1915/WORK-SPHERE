@@ -1,0 +1,12 @@
+
+# =========================
+# WORKSPHERE (Angular / Ionic)
+# =========================
+workSphere/node_modules/
+
+# =========================
+# BACKEND (Node / Express)
+# =========================s
+Backend/node_modules/
+Backend/.env*
+

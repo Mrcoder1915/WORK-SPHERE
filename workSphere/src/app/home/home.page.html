@@ -1,0 +1,89 @@
+<app-header title="WorkSphere"></app-header>
+<ng-container *ngIf="user$ | async as user">
+  <ion-content [fullscreen]="true">
+    <div *ngIf="isLoading" class="loading-container">
+      <ion-spinner name="crescent"></ion-spinner>
+      <p>Loading data...</p>
+    </div>
+    <main *ngIf="!isLoading">
+      <div class="mainContent">
+        <!-- Numbers of Employee, Task, Attendance, Project -->
+        <div class="mainContainer ion-padding">
+          <div class="firstRow">
+            <div class="firstRowItem" *ngIf="user.role !== 'employee'">
+              <div>{{ data[0]?.total_employee }}</div>
+              <label>Employee</label>
+            </div>
+            <div class="firstRowItem" *ngIf="user.role == 'employee'">
+              <div>{{ data[0]?.total_employee }}</div>
+              <label>Complete Task</label>
+            </div>
+            <div class="firstRowItem">
+              <div>{{ data[0]?.tasks_today }}</div>
+              <label>Today Task</label>
+            </div>
+            <div class="firstRowItem">
+              <div>{{ data[0]?.pending_task }}</div>
+              <label>Pending Task</label>
+            </div>
+          </div>
+          <div class="secondRow">
+            <div class="secondRowItem">
+              <div>{{ data[0]?.projects_complete }}</div>
+              <label>Complete Project</label>
+            </div>
+            <div class="secondRowItem">
+              <div>{{ data[0]?.projects_today }}</div>
+              <label>Active Project</label>
+            </div>
+            <div class="secondRowItem">
+              <div>20</div>
+              <label>Attendance Today</label>
+            </div>
+          </div>
+        </div>
+
+        <!-- end -->
+
+        <!-- recent activities -->
+        <div class="recentActivityContainer ion-padding">
+          <div>
+            <iconify-icon icon="hugeicons:activity-02"></iconify-icon>
+            <p>Recent Activities</p>
+          </div>
+          <ion-list lines="full">
+            <ion-item *ngFor="let item of recentLog">
+              <ion-label>{{ item.action }}</ion-label>
+            </ion-item>
+          </ion-list>
+        </div>
+      </div>
+      <!-- end -->
+
+      <!-- action buttons -->
+      <!-- <div class="buttonsContainer">
+          <div class="actions">
+            <div>
+              <iconify-icon icon="carbon:task-add"></iconify-icon>
+            </div>
+            <p>Add Task</p>
+          </div>
+          <div class="actions">
+            <div>
+              <iconify-icon icon="mdi:user-add-outline"></iconify-icon>
+            </div>
+            <p>Add Employee</p>
+          </div>
+          <div class="actions">
+            <div>
+                <iconify-icon icon="oui:generate"></iconify-icon>
+            </div>
+            <p>Generate Report</p>
+          </div>
+      </div>  -->
+      <app-action-button></app-action-button>
+      <!-- end -->
+    </main>
+  </ion-content>
+</ng-container>
+<app-footer></app-footer>

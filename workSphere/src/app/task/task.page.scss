@@ -1,0 +1,161 @@
+ion-content{
+  --background: #2C2828;
+  --background: linear-gradient(172deg,rgba(44, 40, 40, 1) 0%, rgba(19, 135, 135, 1) 100%);
+   --padding-bottom: 80px; /* height of footer */
+   --padding-top: 150px;
+  --overflow: auto;
+}
+main{
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+}
+.filterContainer{
+    width: 100%;
+    height: 30px;
+    display: flex;
+    gap: 5px;
+    margin-bottom: 10px;
+}
+.filterContainer div{
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+.filterContainer iconify-icon{
+    font-size: 25px;
+}
+ion-list, ion-item{
+    --background: transparent;
+    background-color: transparent;
+    width: 70%;
+    height: 30px;
+    display: flex;
+    align-items: center;
+}
+ion-select{
+    --background: white;
+    color: black;
+    width: 100%;
+}
+.mainContent{
+    flex: 1;
+    overflow-y: auto;
+}
+.mainContent::-webkit-scrollbar {
+  display: none;
+}
+.tasks{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+.tasks .item{ 
+    flex: 1;
+    min-height: 200px;
+    height: auto;
+    background: #260404;
+    background: linear-gradient(173deg,rgba(38, 4, 4, 1) 0%, rgba(148, 51, 51, 1) 100%);
+    border-radius: 10px;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+}
+.tasks .item .itemHeader{
+    width: 100%;
+    height: 50px;
+    background: #78E8E8;
+    background: linear-gradient(173deg,rgba(120, 232, 232, 1) 0%, rgba(43, 59, 59, 1) 100%);
+    border-radius: 5px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 0 10px;
+    color: black;
+}
+.itemHeader iconify-icon{
+    font-size: 30px;
+}
+.itemHeader p{
+    font-size: 24px;
+    font-weight: bold;
+
+}
+.itemTaskDescription{
+    flex:1 ;
+    padding: 10px 0;
+    border-bottom: 1px solid #78E8E8;
+}
+.itemTaskStatus{
+    width: 100%;
+    padding-top: 10px;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+.itemStatus{
+    width: 100%;
+    display: flex;
+    justify-content: space-evenly;
+    align-items: center;
+}
+.itemStatus .status{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+}
+.itemStatus .status div{
+    width: 100px;
+    height: 20px;
+    background-color: black;
+    border-radius: 100px;
+    text-align: center;
+}
+.department{
+    width: 100%;
+    padding: 5px;
+    display: flex;
+    justify-content: space-between;
+}
+
+.buttonsContainer{
+  width: 100%;
+  height: 150px;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+}
+.buttonsContainer .actions{
+  width: 200px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+}
+.buttonsContainer .actions div{
+  width: 48px;
+  height: 49px;
+  background-color: #7EB3B3;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #260404;
+}
+.actions  p{
+  font-size: 14px;
+}
+.buttonsContainer div iconify-icon{
+  font-size: 40px;
+}
+.button{
+    display: flex;
+    gap: 20px;
+    color: white;
+}
+ion-button:nth-child(2){
+    --background: green;
+}

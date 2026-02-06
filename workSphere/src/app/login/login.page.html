@@ -1,0 +1,32 @@
+<ion-content [fullscreen]="true">
+  <div class="main">
+    <div class="image"></div>
+    <div class="form">
+      <div class="tittle">
+        <p>Work Sphere</p>
+      </div>
+
+      <div class="inputs">
+        <ion-list>
+          <ion-item>
+            <ion-input
+              type="text"
+              placeholder="Email"
+              [(ngModel)]="email"
+            ></ion-input>
+          </ion-item>
+          <ion-item>
+            <ion-input
+              type="password"
+              placeholder="Password"
+              [(ngModel)]="password"
+            ></ion-input>
+          </ion-item>
+        </ion-list>
+      </div>
+      <div class="btn">
+        <ion-button size="large" (click)="login()">Login</ion-button>
+      </div>
+    </div>
+  </div>
+</ion-content>

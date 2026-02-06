@@ -1,0 +1,28 @@
+<ng-container *ngIf="user$ | async as user">
+<ion-footer>
+  <ion-toolbar>
+       <ul>
+        <li routerLink="/home">
+          <iconify-icon icon="si:dashboard-customize-duotone"></iconify-icon>
+          <label>Dashboard</label>
+        </li>
+        <li routerLink="/task" >
+          <iconify-icon icon="tdesign:task"></iconify-icon>
+          <label>Task</label>
+        </li>
+        <li routerLink="/projects">
+          <iconify-icon icon="eos-icons:project-outlined"></iconify-icon>
+          <label>Projects</label>
+        </li>
+        <li routerLink="/employee" *ngIf="user.role !== 'employee'">
+          <iconify-icon icon="clarity:employee-group-line"></iconify-icon>
+          <label>Employee</label>
+        </li>
+        <li routerLink="/reports">
+          <iconify-icon icon="tdesign:chart"></iconify-icon>
+          <label>Reports</label>
+        </li>
+       </ul>
+  </ion-toolbar>
+</ion-footer>
+</ng-container>

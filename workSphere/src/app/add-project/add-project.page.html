@@ -1,0 +1,67 @@
+<app-action-header actionTitle="Add Project"></app-action-header>
+
+<ion-content [fullscreen]="true">
+    <main>
+      <form>
+        <div>
+            <div class="ion-padding">
+                <ion-list>
+                   <ion-item>
+                     <div>
+                      <ion-label>department</ion-label>
+                        <ion-select placeholder="department" name="department_id" [(ngModel)]="project.department_id">
+                            <ion-select-option *ngFor="let dept of departmentList" [value]="dept.department_id">{{dept.department_name}}</ion-select-option>
+                        </ion-select>   
+                     </div>      
+                   </ion-item>
+                   
+                   <ion-item>
+                     <div>
+                      <ion-label>Project name</ion-label>
+                        <ion-input name="project_name" [(ngModel)]="project.project_name" placeholder="Project name"></ion-input>
+                     </div>      
+                   </ion-item>
+                   <ion-item>
+                     <div>
+                      <ion-label>Project Description</ion-label>
+                        <ion-input name="project_description" [(ngModel)]="project.project_description" placeholder="Project Description"></ion-input>
+                     </div>      
+                   </ion-item>
+                   <ion-item>
+                     <div>
+                      <ion-label>Start date</ion-label>
+                        <ion-input name="start_date" [(ngModel)]="project.start_date" type="date" placeholder="Start date"></ion-input>
+                     </div>      
+                   </ion-item>
+                   <ion-item>
+                     <div>
+                      <ion-label>End date</ion-label>
+                      <ion-input name="end_date" [(ngModel)]="project.end_date" type="date" placeholder="End date"></ion-input>
+                     </div>      
+                   </ion-item>
+                </ion-list>
+            </div>
+        </div>
+      </form>
+        <div class="ion-padding">
+            <ion-grid>
+               <ion-row>
+                  <ion-col>
+                    <ion-button expand="full" size="large" (click)="onSubmit()">
+                        <div *ngIf="isLoading" class="loading-container">
+                          <ion-spinner name="crescent"></ion-spinner>
+                          <p>Loading data...</p>
+                      </div>
+                      <p *ngIf="!isLoading">Submit</p>
+                    </ion-button>
+                  </ion-col>
+               </ion-row>
+               <ion-row>
+                  <ion-col>
+                    <ion-button expand="full" size="large" fill="clear">Cancel</ion-button>
+                  </ion-col>
+               </ion-row>
+            </ion-grid>
+        </div>
+    </main>
+</ion-content>

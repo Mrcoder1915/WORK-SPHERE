@@ -1,0 +1,13 @@
+    <div class="sidebar" [class.open]="isOpen">
+      <div class="sidebar-header">
+        <h3>Menu</h3>
+        <button (click)="toggle()">✖</button>
+      </div>
+      <ul>
+        <li routerLink="/dashboard" (click)="toggle()">Dashboard</li>
+        <li routerLink="/add-task" (click)="toggle()">Add Task</li>
+        <li routerLink="/add-employee" (click)="toggle()">Add Employee</li>
+        <li class="log" (click)="toggle(); Logout()">Logout</li>
+      </ul>
+    </div>
+    <div class="backdrop" *ngIf="isOpen" (click)="toggle()"></div>

@@ -1,0 +1,7 @@
+{
+  "name": "workSphere",
+  "integrations": {
+    "capacitor": {}
+  },
+  "type": "angular-standalone"
+}

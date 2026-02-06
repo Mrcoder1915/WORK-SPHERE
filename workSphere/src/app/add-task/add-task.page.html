@@ -1,0 +1,81 @@
+<app-action-header actionTitle="Create Task"></app-action-header>
+
+<ion-content [fullscreen]="true">
+    <main>
+        <div>
+            <div class="ion-padding">
+                <ion-list>
+                   <ion-item>
+                     <div>
+                      <ion-label>Assigned to</ion-label>
+                        <ion-select placeholder="Assign to" [(ngModel)]="tasks.assigned_to">
+                            <ion-select-option 
+                            *ngFor="let employee of employees"
+                            [value]="employee.user_id"
+                            >
+                              {{employee.first_name}} {{employee.last_name}}
+                            </ion-select-option>
+                        </ion-select>   
+                     </div>      
+                   </ion-item>
+                   
+                   <ion-item>
+                     <div>
+                      <ion-label>Project</ion-label>
+                        <ion-select placeholder="Project" [(ngModel)]="tasks.project_id">
+                            <ion-select-option
+                              *ngFor="let project of projects"
+                              [value]="project.project_id"
+                              >
+                              {{project.project_name}}
+                            </ion-select-option>
+                        </ion-select>   
+                     </div>      
+                   </ion-item>
+                   <ion-item>
+                     <div>
+                      <ion-label>Task Title</ion-label>
+                        <ion-input placeholder="Task Title" [(ngModel)]="tasks.task_title"></ion-input>
+                     </div>      
+                   </ion-item>
+                   <ion-item>
+                     <div>
+                      <ion-label>Task description</ion-label>
+                        <ion-input placeholder="Task description" [(ngModel)]="tasks.task_description"></ion-input>
+                     </div>      
+                   </ion-item>
+                   <ion-item>
+                     <div>
+                      <ion-label>Due Date</ion-label>
+                        <ion-input type="Date" placeholder="Due Date" [(ngModel)]="tasks.due_date"></ion-input>
+                     </div>      
+                   </ion-item>
+                   <ion-item>
+                     <div>
+                      <ion-label>Priority</ion-label>
+                        <ion-select [(ngModel)]="tasks.priority" >
+                            <ion-select-option value="low">Low</ion-select-option>
+                            <ion-select-option value="med">Med</ion-select-option>
+                            <ion-select-option value="high">High</ion-select-option>
+                        </ion-select>
+                     </div>      
+                   </ion-item>
+                </ion-list>
+            </div>
+        </div>
+        <div class="ion-padding">
+            <ion-grid>
+               <ion-row>
+                  <ion-col>
+                    <ion-button (click)="onSubmit()" expand="full" size="large">Submit</ion-button>
+                  </ion-col>
+               </ion-row>
+               <ion-row>
+                  <ion-col>
+                    <ion-button  expand="full" size="large" fill="clear">Cansel</ion-button>
+                  </ion-col>
+               </ion-row>
+            </ion-grid>
+        </div>
+    </main>
+</ion-content>
